@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Minecraft Wiki Fandom</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="transitions.js"></script>
+</head>
+<body>
+        <header class="site-header">
+                <a class="site-title" href="#home">MINECRAFT WIKI</a>
+                <nav aria-label="Main navigation">
+                        <a href="#home">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="nether.html">Nether Realm</a>
+                        <a href="resources.html">Resources</a>
+                        <a href="version.html">Editions</a>
+                        <a href="login.html">Log in</a>
+                        <a href="#contact">Contact</a>
+                </nav>
+        </header>
+
+        <main>
+                <section class="hero" id="home">
+                        <div class="hero-world" id="hero-world" aria-hidden="true"></div>
+                        <div class="hero-content">
+                                <div class="hero-copy">
+                                        <p class="eyebrow">A Guide for your minecraft journey</p>
+                                        <h1>Welcome to Minecraft</h1>
+                                        <p>Explore a world built from blocks, full of places to discover and adventures to make.</p>
+                                        <a class="explore-link" href="nether.html">Explore the Nether <span aria-hidden="true">&rarr;</span></a>
+                                </div>
+                                <figure class="hero-image">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Screenshot_from_the_Minecraft_Nether.png/1280px-Screenshot_from_the_Minecraft_Nether.png" alt="A dramatic lava-filled landscape in the Minecraft Nether">
+                                        <figcaption>Nether gameplay screenshot by Xbox México, CC BY 3.0</figcaption>
+                                </figure>
+                        </div>
+                </section>
+
+                <section class="block-game-section" aria-labelledby="block-game-title">
+                        <div class="block-game-heading">
+                                <div>
+                                        <p class="eyebrow">A tiny voxel sandbox</p>
+                                        <h2 id="block-game-title">Mini Block World</h2>
+                                        <a class="classic-game-link" href="https://classic.minecraft.net/" target="_blank" rel="noopener noreferrer">
+                                                Play Minecraft Classic <span aria-hidden="true">&rarr;</span>
+                                        </a>
+                                </div>
+                                <div class="block-game-score" aria-label="Blocks mined">
+                                        <span>Mined</span>
+                                        <output id="block-game-score" aria-live="polite">0</output>
+                                </div>
+                        </div>
+                        <div class="block-game-controls">
+                                <div class="block-game-modes" role="group" aria-label="Game mode">
+                                        <button type="button" class="is-active" data-game-mode="mine" aria-pressed="true">Mine</button>
+                                        <button type="button" data-game-mode="place" aria-pressed="false">Place</button>
+                                </div>
+                                <div class="block-game-hotbar" role="group" aria-label="Block selection">
+                                        <button type="button" class="block-game-choice is-selected" data-block="grass" aria-label="Select grass block" aria-pressed="true">
+                                                <span class="block-game-swatch grass-swatch" aria-hidden="true"></span>
+                                                <span>Grass</span>
+                                                <output data-inventory="grass">8</output>
+                                        </button>
+                                        <button type="button" class="block-game-choice" data-block="dirt" aria-label="Select dirt block" aria-pressed="false">
+                                                <span class="block-game-swatch dirt-swatch" aria-hidden="true"></span>
+                                                <span>Dirt</span>
+                                                <output data-inventory="dirt">8</output>
+                                        </button>
+                                        <button type="button" class="block-game-choice" data-block="stone" aria-label="Select stone block" aria-pressed="false">
+                                                <span class="block-game-swatch stone-swatch" aria-hidden="true"></span>
+                                                <span>Stone</span>
+                                                <output data-inventory="stone">8</output>
+                                        </button>
+                                </div>
+                                <button type="button" class="block-game-reset" id="block-game-reset">Reset</button>
+                        </div>
+                        <div class="block-game-stage" id="block-game-scene" aria-label="Voxel game field. Choose Mine or Place, then click or tap a block. Press Enter or Space to interact with the center block.">
+                                <p class="block-game-status" id="block-game-status" aria-live="polite">Ready</p>
+                        </div>
+                </section>
+
+                <section class="content-section" id="about">
+                        <p class="eyebrow">About this site</p>
+                        <h2>About Us</h2>
+                        <p>This fan-made wiki is a place to learn about Minecraft, its worlds, and the creatures and places found in them.</p>
+                </section>
+
+                <section class="content-section platforms-section" aria-labelledby="platforms-title">
+                        <p class="eyebrow">Choose your platform</p>
+                        <h2 id="platforms-title">Where can you play Minecraft?</h2>
+                        <p>Minecraft is available on computers, consoles, and mobile devices:</p>
+                        <ul class="platform-list">
+                                <li><strong>Computers:</strong> Windows, macOS, and Linux</li>
+                                <li><strong>Consoles:</strong> Xbox, PlayStation, and Nintendo Switch</li>
+                                <li><strong>Mobile:</strong> iOS and Android phones and tablets</li>
+                        </ul>
+                </section>
+
+                <section class="nether-promo">
+                        <div>
+                                <p class="eyebrow">Dimension guide</p>
+                                <h2>The Nether Realm</h2>
+                                <p>Step through an obsidian portal into a world of lava seas, strange forests, and dangerous fortresses.</p>
+                        </div>
+                        <a class="nether-button" href="nether.html">Visit the Nether guide <span aria-hidden="true">&rarr;</span></a>
+                </section>
+
+                <section class="nether-promo resources-promo">
+                        <div>
+                                <p class="eyebrow">Survival field guide</p>
+                                <h2>Different Resources in the Game</h2>
+                                <p>See the main materials, ores, food, and mob drops—and learn where to find them.</p>
+                        </div>
+                        <a class="nether-button" href="resources.html">Explore resources <span aria-hidden="true">&rarr;</span></a>
+                </section>
+
+                <section class="content-section contact-section" id="contact">
+                        <p class="eyebrow">Get in touch with</p>
+                        <h2>Contact Us</h2>
+                        <p>Have a suggestion or spotted something that needs updating? Visit the <a href="https://feedback.minecraft.net/" target="_blank" rel="noopener noreferrer">Minecraft feedback site</a>.</p>
+                </section>
+        </main>
+
+        <footer>
+                <p>MOJANG.STUDIO Minecraft guide. Minecraft is a trademark of Mojang Studios.</p>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+        <script src="world.js"></script>
+        <script src="block-game.js"></script>
+</body>
+</html>
+
+ 

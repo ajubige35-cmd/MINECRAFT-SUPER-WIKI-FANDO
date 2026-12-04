@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Log in | Minecraft Wiki Fandom</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="transitions.js"></script>
+</head>
+<body>
+        <header class="site-header">
+                <a class="site-title" href="index.html#home">MINECRAFT WIKI</a>
+                <nav aria-label="Main navigation">
+                        <a href="index.html#home">Home</a>
+                        <a href="index.html#about">About Us</a>
+                        <a href="nether.html">Nether Realm</a>
+                        <a href="resources.html">Resources</a>
+                        <a href="version.html">Editions</a>
+                        <a href="login.html" aria-current="page">Log in</a>
+                        <a href="index.html#contact">Contact</a>
+                </nav>
+        </header>
+
+        <main class="auth-page">
+                <section class="auth-panel" aria-labelledby="login-title">
+                        <p class="eyebrow">Minecraft Wiki Fandom</p>
+                        <h1 id="login-title">Log in</h1>
+                        <p>Continue securely with Google. Your Google password is entered only on Google and is never shared with this site.</p>
+                        <p class="auth-status" id="auth-status" role="status" aria-live="polite">Google sign-in is not configured yet. Add your Firebase web app settings to enable it.</p>
+                        <button class="auth-button" id="google-sign-in" type="button" disabled>Continue with Google</button>
+                        <button class="auth-button" id="sign-out" type="button" hidden>Sign out</button>
+                        <a class="auth-back-link" href="index.html">Back to the wiki</a>
+                </section>
+        </main>
+
+        <footer>
+                <p>Fan-made Minecraft guide. Minecraft is a trademark of Mojang Studios.</p>
+        </footer>
+
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+        <script>
+                const firebaseConfig = {
+                        apiKey: "YOUR_FIREBASE_API_KEY",
+                        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+                        projectId: "YOUR_PROJECT_ID",
+                        appId: "YOUR_FIREBASE_APP_ID"
+                };
+
+                const status = document.getElementById("auth-status");
+                const signInButton = document.getElementById("google-sign-in");
+                const signOutButton = document.getElementById("sign-out");
+                const isConfigured = Object.values(firebaseConfig).every(value => value && !value.startsWith("YOUR_"));
+
+                if (isConfigured && window.firebase) {
+                        firebase.initializeApp(firebaseConfig);
+                        const auth = firebase.auth();
+                        const googleProvider = new firebase.auth.GoogleAuthProvider();
+                        signInButton.disabled = false;
+                        status.textContent = "Use your Google account to sign in.";
+
+                        signInButton.addEventListener("click", async () => {
+                                signInButton.disabled = true;
+                                status.textContent = "Opening Google sign-in...";
+
+                                try {
+                                        await auth.signInWithPopup(googleProvider);
+                                } catch (error) {
+                                        status.textContent = "Sign-in could not be completed. Check the Firebase provider and authorized domain settings, then try again.";
+                                        signInButton.disabled = false;
+                                }
+                        });
+
+                        signOutButton.addEventListener("click", async () => {
+                                await auth.signOut();
+                        });
+
+                        auth.onAuthStateChanged(user => {
+                                if (user) {
+                                        status.textContent = `Signed in as ${user.email || user.displayName}.`;
+                                        signInButton.hidden = true;
+                                        signOutButton.hidden = false;
+                                } else {
+                                        status.textContent = "Use your Google account to sign in.";
+                                        signInButton.hidden = false;
+                                        signInButton.disabled = false;
+                                        signOutButton.hidden = true;
+                                }
+                        });
+                }
+        </script>
+</body>
+</html>

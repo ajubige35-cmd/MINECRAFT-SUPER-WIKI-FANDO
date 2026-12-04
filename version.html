@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Minecraft Editions | Minecraft Wiki Fandom</title>
+        <link rel="stylesheet" href="styles.css">
+        <script src="transitions.js"></script>
+</head>
+<body>
+        <header class="site-header">
+                <a class="site-title" href="index.html#home">MINECRAFT WIKI</a>
+                <nav aria-label="Main navigation">
+                        <a href="index.html#home">Home</a>
+                        <a href="index.html#about">About Us</a>
+                        <a href="nether.html">Nether Realm</a>
+                        <a href="resources.html">Resources</a>
+                        <a href="version.html" aria-current="page">Editions</a>
+                        <a href="login.html">Log in</a>
+                        <a href="index.html#contact">Contact</a>
+                </nav>
+        </header>
+
+        <main class="versions-page">
+                <section class="versions-heading" aria-labelledby="versions-title">
+                        <p class="eyebrow">Choose your adventure</p>
+                        <h1 id="versions-title">Minecraft Editions</h1>
+                        <p>From building with friends to exploring dungeons, find the Minecraft experience that fits you.</p>
+                </section>
+
+                <section class="edition-grid" aria-label="Minecraft games and editions">
+                        <button class="edition-card" type="button" aria-pressed="false" data-edition="Java Edition">
+                                <img class="edition-image" src="https://minecraft.wiki/w/Special:FilePath/Java_Edition.png" alt="Minecraft Java Edition gameplay" loading="lazy">
+                                <span class="edition-card-content">
+                                        <span class="edition-type">PC edition</span>
+                                        <span class="edition-title" role="heading" aria-level="2">Java Edition</span>
+                                        <span class="edition-price">$29.99 <span>with Bedrock on PC</span></span>
+                                </span>
+                        </button>
+                        <button class="edition-card" type="button" aria-pressed="false" data-edition="Bedrock Edition">
+                                <img class="edition-image" src="https://minecraft.wiki/w/Special:FilePath/Bedrock_26.63.png" alt="Minecraft Bedrock Edition gameplay" loading="lazy">
+                                <span class="edition-card-content">
+                                        <span class="edition-type">Cross-platform</span>
+                                        <span class="edition-title" role="heading" aria-level="2">Bedrock Edition</span>
+                                        <span class="edition-price">$6.99-$29.99 <span>mobile through PC; console prices vary</span></span>
+                                </span>
+                        </button>
+                        <button class="edition-card" type="button" aria-pressed="false" data-edition="Pocket Edition">
+                                <img class="edition-image" src="https://minecraft.wiki/w/Special:FilePath/Pocket_Edition_1.1.5.png" alt="Minecraft Pocket Edition on a mobile device" loading="lazy">
+                                <span class="edition-card-content">
+                                        <span class="edition-type">Mobile</span>
+                                        <span class="edition-title" role="heading" aria-level="2">Pocket Edition</span>
+                                        <span class="edition-price">$6.99 <span>current mobile Bedrock price</span></span>
+                                </span>
+                        </button>
+                        <button class="edition-card" type="button" aria-pressed="false" data-edition="Minecraft Dungeons">
+                                <img class="edition-image" src="https://minecraft.wiki/w/Special:FilePath/Minecraft_Dungeons.png" alt="Heroes exploring a dungeon in Minecraft Dungeons" loading="lazy">
+                                <span class="edition-card-content">
+                                        <span class="edition-type">Action adventure</span>
+                                        <span class="edition-title" role="heading" aria-level="2">Minecraft Dungeons</span>
+                                        <span class="edition-price">From $19.99 <span>base game; platform prices vary</span></span>
+                                </span>
+                        </button>
+                        <button class="edition-card" type="button" aria-pressed="false" data-edition="Donut SMP">
+                                <img class="edition-image" src="https://minecraft.wiki/w/Special:FilePath/PE_Multiplayer.png" alt="Players together in a Minecraft multiplayer world" loading="lazy">
+                                <span class="edition-card-content">
+                                        <span class="edition-type">Community server</span>
+                                        <span class="edition-title" role="heading" aria-level="2">Donut SMP</span>
+                                        <span class="edition-price">Free to join <span>requires Minecraft; optional purchases may apply</span></span>
+                                </span>
+                        </button>
+                        <button class="edition-card" type="button" aria-pressed="false" data-edition="Minecraft Education">
+                                <img class="edition-image" src="https://minecraft.wiki/w/Special:FilePath/Minecraft_Education_26.33.png" alt="A collaborative classroom project in Minecraft Education" loading="lazy">
+                                <span class="edition-card-content">
+                                        <span class="edition-type">Learning edition</span>
+                                        <span class="edition-title" role="heading" aria-level="2">Minecraft Education</span>
+                                        <span class="edition-price">From $5.04 / user / year <span>academic license; eligibility applies</span></span>
+                                </span>
+                        </button>
+                </section>
+
+                <p class="edition-selection" id="edition-selection" role="status" aria-live="polite">Select an edition to see it highlighted.</p>
+                <p class="edition-note">Prices are US examples and can change by country, platform, and sale. Java and Bedrock are sold together on PC for $29.99. Pocket Edition is discontinued; the current mobile game is Bedrock Edition. Donut SMP is a community server, not a separate game; server access is free, but you need Minecraft. Education pricing depends on license eligibility.</p>
+        </main>
+
+        <footer>
+                <p>Fan-made Minecraft guide. Minecraft is a trademark of Mojang Studios.</p>
+        </footer>
+
+        <script>
+                const editionCards = document.querySelectorAll(".edition-card");
+                const editionSelection = document.getElementById("edition-selection");
+
+                editionCards.forEach(card => {
+                        card.addEventListener("click", () => {
+                                editionCards.forEach(item => {
+                                        item.classList.remove("is-selected");
+                                        item.setAttribute("aria-pressed", "false");
+                                });
+                                card.classList.add("is-selected");
+                                card.setAttribute("aria-pressed", "true");
+                                editionSelection.textContent = `${card.dataset.edition} selected`;
+                        });
+                });
+        </script>
+</body>
+</html>
